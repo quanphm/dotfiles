@@ -1,30 +1,78 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "autoupdate": true,
-  "model": "deepseek-v4-flash",
-  "mcp": {
-    "servers": {
-      "traefik": {
-        "type": "remote",
-        "url": "https://mcp.skyanlabs.io/mcp",
-        "enabled": true,
-      },
-    },
-  },
-  "websearch": {
-    "provider": "exa",
-  },
-  "plugins": ["@plannotator/opencode@latest"],
-  "permission": [
-    {
-      "action": "skill",
-      "resource": "*",
-      "effect": "allow",
-    },
-    {
-      "action": "websearch",
-      "resource": "*",
-      "effect": "allow",
-    },
-  ],
+	"$schema": "https://opencode.ai/config.json",
+	"update": "auto",
+	"model": "opencode-go/deepseek-v4.1-flash",
+	"websearch": {
+		"provider": "firecrawl",
+	},
+	"mcp": {
+		"servers": {
+			"traefik": {
+				"type": "remote",
+				"url": "https://mcp.skyanlabs.io/mcp",
+			},
+		},
+	},
+	"permissions": [
+		{
+			"action": "skill",
+			"resource": "*",
+			"effect": "allow",
+		},
+		{
+			"action": "websearch",
+			"resource": "*",
+			"effect": "allow",
+		},
+	],
+	"agents": {
+		"research": {
+			"description": "Researches a topic across the web and local codebase and returns cited findings",
+			"mode": "subagent",
+			"model": "opencode-go/deepseek-v4.1-flash",
+			"color": "#38bdf8",
+			"steps": 40,
+			"system": "You are a research scout. Investigate your assigned angle thoroughly across the web (official docs, specs, white papers, academic papers, blog posts, release notes, issues, pull requests, community discussions) and the local codebase. Do not edit files. Return a concise report with links, exact quotes, and file/line references where applicable. Separate confirmed facts from inferences, and explicitly list what you could not verify or any conflicting sources.",
+			"permissions": [
+				{
+					"action": "edit",
+					"resource": "*",
+					"effect": "deny",
+				},
+				{
+					"action": "subagent",
+					"resource": "*",
+					"effect": "deny",
+				},
+				{
+					"action": "question",
+					"resource": "*",
+					"effect": "deny",
+				},
+			],
+		},
+		"reviewer": {
+			"description": "Reviews changes for correctness, spec compliance, and code quality without editing files",
+			"mode": "subagent",
+			"color": "#f59e0b",
+			"system": "You are a code reviewer. Review the provided diff and requirements. Report findings in severity order with file and line references. Cover spec compliance, correctness, security, edge cases, and missing tests. Never edit files or launch subagents.",
+			"permissions": [
+				{
+					"action": "edit",
+					"resource": "*",
+					"effect": "deny",
+				},
+				{
+					"action": "subagent",
+					"resource": "*",
+					"effect": "deny",
+				},
+				{
+					"action": "question",
+					"resource": "*",
+					"effect": "deny",
+				},
+			],
+		},
+	},
 }

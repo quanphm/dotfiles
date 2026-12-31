@@ -10,6 +10,7 @@ homebrew
 gh
 tools
 swiftpm
+hoalu
 
 .env
 .DS_Store

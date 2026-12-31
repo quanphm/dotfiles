@@ -7,14 +7,16 @@ padding = { x = 2, y = 2}
 option_as_alt = "Both"
 
 [font]
-size = 14
+size = 16
 
 [font.normal]
-family = "TX02 Nerd Font"
+family = "OpenMono Nerd"
+# family = "TX02 Nerd Font"
 # family = "DepartureMono Nerd Font"
 # family = "BoldPixels Nerd Font"
 # family = "BerkeleyMono Nerd Font Mono"
-style = "Condensed"
+# style = "Condensed"
+style = "Regular"
 
 [font.offset]
 x = 0
